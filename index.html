@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ HELLMET — Feel The Bass</title>
+<link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Creepster&family=Oswald:wght@300;400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --red: #cc0000;
+    --red-dim: #880000;
+    --grey: #1a1a1a;
+    --grey-mid: #2a2a2a;
+    --grey-light: #888;
+    --border: #333;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #000;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #000; }
+  ::-webkit-scrollbar-thumb { background: #cc0000; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, transparent 100%);
+    border-bottom: 1px solid rgba(204,0,0,0.2);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo {
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+    color: #fff;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: #aaa;
+    text-decoration: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--red);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(204,0,0,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 80% at 50% 50%, rgba(20,0,0,0.8) 0%, #000 100%);
+  }
+
+  /* Animated rings */
+  .hero-rings {
+    position: absolute;
+    width: 700px; height: 700px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(204,0,0,0.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+  .ring:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; }
+  .ring:nth-child(2) { width: 450px; height: 450px; animation-delay: 0.8s; }
+  .ring:nth-child(3) { width: 600px; height: 600px; animation-delay: 1.6s; }
+  .ring:nth-child(4) { width: 700px; height: 700px; animation-delay: 2.4s; }
+
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 0.15; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.4; transform: translate(-50%, -50%) scale(1.02); }
+  }
+
+  /* Scanlines */
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-badge {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 8px;
+    color: var(--grey-light);
+    text-transform: uppercase;
+    border: 1px solid #333;
+    padding: 6px 20px;
+    margin-bottom: 8px;
+  }
+
+  /* SVG LOGO */
+  .hero-logo-svg {
+    width: 160px;
+    height: 160px;
+    margin: 8px 0;
+    filter: drop-shadow(0 0 20px rgba(204,0,0,0.4));
+    animation: logo-breathe 3s ease-in-out infinite;
+  }
+  @keyframes logo-breathe {
+    0%,100% { filter: drop-shadow(0 0 20px rgba(204,0,0,0.4)); }
+    50% { filter: drop-shadow(0 0 40px rgba(204,0,0,0.7)); }
+  }
+
+  .hero-title {
+    font-family: 'Metal Mania', cursive;
+    font-size: clamp(4rem, 12vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: 6px;
+    color: #fff;
+    text-shadow:
+      2px 2px 0 #000,
+      -2px -2px 0 #000,
+      0 0 60px rgba(204,0,0,0.5),
+      0 0 120px rgba(204,0,0,0.2);
+    position: relative;
+  }
+
+  .hero-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 12px;
+    color: var(--red);
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .hero-tagline {
+    font-family: 'Creepster', cursive;
+    font-size: 1.6rem;
+    color: #666;
+    letter-spacing: 3px;
+    margin-top: 4px;
+  }
+  .hero-tagline em { color: #fff; font-style: normal; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #444;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(#444, transparent);
+    animation: scroll-line 1.5s ease-in-out infinite;
+  }
+  @keyframes scroll-line {
+    0%,100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ─── SECTIONS COMMON ─── */
+  section {
+    padding: 100px 0;
+    position: relative;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+  .section-label::before, .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #333);
+  }
+  .section-label::after {
+    background: linear-gradient(90deg, #333, transparent);
+  }
+  .section-label h2 {
+    font-family: 'Metal Mania', cursive;
+    font-size: 2.2rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+  }
+  .section-label h2 span { color: var(--red); }
+
+  /* ─── ABOUT ─── */
+  #about { background: linear-gradient(180deg, #000 0%, #0a0000 50%, #000 100%); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .about-text p strong { color: #fff; font-weight: 700; }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .tag {
+    background: transparent;
+    border: 1px solid var(--red);
+    color: var(--red);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    padding: 6px 16px;
+    text-transform: uppercase;
+  }
+
+  .about-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .spec-block {
+    border-left: 2px solid var(--red);
+    padding: 20px 24px;
+    margin-bottom: 2px;
+    background: rgba(204,0,0,0.04);
+    transition: background 0.3s;
+  }
+  .spec-block:hover { background: rgba(204,0,0,0.09); }
+  .spec-block h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+  .spec-block p {
+    color: #ccc;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  /* ─── MUSIC ─── */
+  #music {
+    background: #000;
+    border-top: 1px solid #111;
+  }
+
+  .now-playing-bar {
+    background: #0d0000;
+    border: 1px solid rgba(204,0,0,0.3);
+    border-radius: 4px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 48px;
+    min-height: 80px;
+    transition: all 0.3s;
+  }
+  .now-playing-bar.hidden { opacity: 0; pointer-events: none; }
+
+  /* SPINNING DISC */
+  .disc-wrapper {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+  }
+  .disc-svg {
+    width: 54px;
+    height: 54px;
+    animation: spin-disc 3s linear infinite;
+    animation-play-state: paused;
+  }
+  .disc-svg.spinning { animation-play-state: running; }
+
+  @keyframes spin-disc {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .now-playing-info {
+    flex: 1;
+  }
+  .now-playing-label {
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .now-playing-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  /* equalizer bars */
+  .eq-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 24px;
+  }
+  .eq-bar {
+    width: 3px;
+    background: var(--red);
+    border-radius: 2px;
+    animation: eq-bounce 0.8s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  .eq-bar.active { animation-play-state: running; }
+  .eq-bar:nth-child(1) { animation-duration: 0.6s; }
+  .eq-bar:nth-child(2) { animation-duration: 0.9s; }
+  .eq-bar:nth-child(3) { animation-duration: 0.5s; }
+  .eq-bar:nth-child(4) { animation-duration: 1.1s; }
+  .eq-bar:nth-child(5) { animation-duration: 0.7s; }
+
+  @keyframes eq-bounce {
+    from { height: 4px; opacity: 0.4; }
+    to { height: 24px; opacity: 1; }
+  }
+
+  /* Track list */
+  .tracks-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .track-item {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: #080808;
+    border: 1px solid #111;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .track-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0;
+    background: var(--red);
+    transition: width 0.3s;
+  }
+  .track-item:hover { background: #100000; border-color: rgba(204,0,0,0.3); }
+  .track-item:hover::before { width: 3px; }
+  .track-item.active { background: #120000; border-color: rgba(204,0,0,0.5); }
+  .track-item.active::before { width: 3px; }
+
+  .track-num {
+    font-family: 'Oswald', sans-serif;
+    color: #444;
+    font-size: 0.85rem;
+    text-align: center;
+    font-weight: 300;
+  }
+  .track-item.active .track-num { color: var(--red); }
+
+  .track-info h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ddd;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+  .track-info p {
+    font-size: 0.75rem;
+    color: #555;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .track-item.active .track-info h3 { color: #fff; }
+
+  .track-play-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    transition: all 0.2s;
+  }
+  .track-item:hover .track-play-btn { border-color: var(--red); color: var(--red); }
+  .track-item.active .track-play-btn { background: var(--red); border-color: var(--red); color: #fff; }
+
+  /* Hidden YouTube players */
+  #yt-players { position: fixed; bottom: -999px; left: -999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: linear-gradient(180deg, #000 0%, #080000 100%);
+    border-top: 1px solid #111;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.4rem;
+    color: #fff;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+  .contact-info p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  .contact-info p strong { color: #ccc; }
+
+  .discord-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #5865F2;
+    color: #fff;
+    padding: 12px 20px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: default;
+  }
+
+  /* Contact Form */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group label {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #555;
+    font-weight: 700;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: #080808;
+    border: 1px solid #222;
+    color: #ccc;
+    padding: 12px 16px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: rgba(204,0,0,0.6); }
+  .form-group select option { background: #111; }
+
+  .submit-btn {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Metal Mania', cursive;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    align-self: flex-start;
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .submit-btn:hover::after { transform: translateX(0); }
+  .submit-btn:hover { background: #aa0000; }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .form-status {
+    font-size: 0.85rem;
+    padding: 10px 16px;
+    border-radius: 2px;
+    display: none;
+  }
+  .form-status.success { background: rgba(0,180,0,0.1); border: 1px solid rgba(0,180,0,0.3); color: #0f0; display: block; }
+  .form-status.error { background: rgba(204,0,0,0.1); border: 1px solid rgba(204,0,0,0.3); color: #f66; display: block; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid #111;
+    padding: 40px 0;
+    text-align: center;
+  }
+  footer p {
+    color: #333;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  footer strong { color: #555; }
+
+  /* ─── DIVIDERS ─── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #cc0000, transparent);
+    margin: 0;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-title { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#hero" class="nav-logo">DJ <span>HELLMET</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#contact">Booking</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rings">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+  </div>
+  <div class="scanlines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">DJ ON LIVE</div>
+
+    <!-- SVG LOGO (hockey mask badge) -->
+    <svg class="hero-logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Outer circle -->
+      <circle cx="100" cy="100" r="94" fill="none" stroke="#fff" stroke-width="5"/>
+      <circle cx="100" cy="100" r="86" fill="none" stroke="#cc0000" stroke-width="1.5" stroke-dasharray="4 6"/>
+      <!-- Hockey mask face -->
+      <ellipse cx="100" cy="96" rx="40" ry="48" fill="#fff" filter="url(#glow)"/>
+      <!-- Eye holes -->
+      <ellipse cx="85" cy="84" rx="10" ry="8" fill="#000"/>
+      <ellipse cx="115" cy="84" rx="10" ry="8" fill="#000"/>
+      <!-- Nose -->
+      <ellipse cx="100" cy="102" rx="5" ry="3.5" fill="#222"/>
+      <!-- Mouth grill bars -->
+      <rect x="86" y="112" width="28" height="3" rx="1" fill="#000"/>
+      <rect x="86" y="118" width="28" height="3" rx="1" fill="#000"/>
+      <rect x="86" y="124" width="28" height="3" rx="1" fill="#000"/>
+      <!-- Vertical bars on mouth -->
+      <rect x="93" y="112" width="3" height="15" rx="1" fill="#333"/>
+      <rect x="103" y="112" width="3" height="15" rx="1" fill="#333"/>
+      <!-- Top holes -->
+      <circle cx="100" cy="58" r="3.5" fill="#333"/>
+      <circle cx="82" cy="63" r="2.5" fill="#333"/>
+      <circle cx="118" cy="63" r="2.5" fill="#333"/>
+    </svg>
+
+    <h1 class="hero-title">DJ HELLMET</h1>
+    <p class="hero-subtitle">Feel The Bass</p>
+    <p class="hero-tagline">Hardtech · Hardstyle · Hardcore · <em>EDM</em></p>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">
+      <h2>A propos <span>.</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Bienvenue dans l'univers sonore de <strong>DJ Hellmet</strong>. Derrière le masque se cache une passion brute pour les sons qui fracassent, les basses qui écrasent et les sets qui laissent des traces.</p>
+        <p>Actif sur la scène <strong>Hardtech, Hardstyle et Hardcore</strong>, DJ Hellmet propose des sets explosifs, mélangeant l'énergie brute du hard avec les mash-ups emblématiques des années 2000.</p>
+        <p>Que ce soit en club ou en festival, le but est toujours le même : <strong>faire vibrer la salle jusqu'à l'os.</strong></p>
+        <div class="about-tags">
+          <span class="tag">💀 Hardtech</span>
+          <span class="tag">💀 Hardstyle</span>
+          <span class="tag">💀 Hardcore</span>
+          <span class="tag">⚡ EDM</span>
+          <span class="tag">⚡ Mashup 2000s</span>
+        </div>
+      </div>
+      <div class="about-specs">
+        <div class="spec-block">
+          <h4>Matériel principal</h4>
+          <p>Pioneer DDJ-FLX4 + DDJ-SB2</p>
+        </div>
+        <div class="spec-block">
+          <h4>Logiciel</h4>
+          <p>Rekordbox / Serato DJ</p>
+        </div>
+        <div class="spec-block">
+          <h4>Spécialités</h4>
+          <p>Hardtech · Hardstyle · Hardcore<br>EDM / Mashup David Guetta, Martin Garrix</p>
+        </div>
+        <div class="spec-block">
+          <h4>Contact pro</h4>
+          <p>djhellmet.officiel@gmail.com</p>
+        </div>
+        <div class="spec-block">
+          <h4>Site officiel</h4>
+          <p>www.djhellmet.com</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MUSIC -->
+<section id="music">
+  <div class="container">
+    <div class="section-label">
+      <h2>Mes <span>Remixes</span></h2>
+    </div>
+
+    <!-- NOW PLAYING BAR -->
+    <div class="now-playing-bar hidden" id="now-playing-bar">
+      <div class="disc-wrapper">
+        <!-- Spinning disc with logo -->
+        <svg class="disc-svg" id="disc-svg" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="27" cy="27" r="26" fill="#111" stroke="#333" stroke-width="1.5"/>
+          <circle cx="27" cy="27" r="18" fill="#1a0000" stroke="#cc0000" stroke-width="0.8"/>
+          <circle cx="27" cy="27" r="10" fill="#0a0000" stroke="#444" stroke-width="0.5"/>
+          <!-- Grooves -->
+          <circle cx="27" cy="27" r="22" fill="none" stroke="#222" stroke-width="0.8"/>
+          <circle cx="27" cy="27" r="20" fill="none" stroke="#222" stroke-width="0.5"/>
+          <circle cx="27" cy="27" r="15" fill="none" stroke="#330000" stroke-width="0.5"/>
+          <circle cx="27" cy="27" r="12" fill="none" stroke="#330000" stroke-width="0.4"/>
+          <!-- Mask in center -->
+          <ellipse cx="27" cy="26" rx="5.5" ry="6.5" fill="#fff"/>
+          <ellipse cx="24.5" cy="24.5" rx="1.4" ry="1.1" fill="#000"/>
+          <ellipse cx="29.5" cy="24.5" rx="1.4" ry="1.1" fill="#000"/>
+          <rect x="23" y="28.5" width="8" height="1" rx="0.5" fill="#000"/>
+          <rect x="23" y="30" width="8" height="1" rx="0.5" fill="#000"/>
+          <!-- Center hole -->
+          <circle cx="27" cy="27" r="2.5" fill="#000"/>
+        </svg>
+      </div>
+      <div class="now-playing-info">
+        <div class="now-playing-label">▶ En lecture</div>
+        <div class="now-playing-title" id="now-playing-title">—</div>
+      </div>
+      <div class="eq-bars" id="eq-bars">
+        <div class="eq-bar" style="height:8px"></div>
+        <div class="eq-bar" style="height:16px"></div>
+        <div class="eq-bar" style="height:12px"></div>
+        <div class="eq-bar" style="height:20px"></div>
+        <div class="eq-bar" style="height:10px"></div>
+      </div>
+    </div>
+
+    <!-- TRACK LIST -->
+    <div class="tracks-grid" id="tracks-grid">
+      <!-- Tracks injected by JS -->
+    </div>
+
+    <!-- YouTube player containers (hidden) -->
+    <div id="yt-players"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">
+      <h2>Booking <span>&</span> Contact</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Faites votre demande</h3>
+        <p>
+          Vous souhaitez booker <strong>DJ Hellmet</strong> pour votre événement ?<br>
+          Remplissez le formulaire et je vous répondrai rapidement via <strong>Discord</strong>.
+        </p>
+        <p>
+          📧 <strong>djhellmet.officiel@gmail.com</strong><br>
+          🌐 <strong>www.djhellmet.com</strong>
+        </p>
+        <div class="discord-badge">
+          <svg width="20" height="15" viewBox="0 0 20 15" fill="currentColor"><path d="M16.93 1.33A16.46 16.46 0 0 0 12.86 0c-.19.34-.4.8-.55 1.16A15.3 15.3 0 0 0 7.7 1.16 11.67 11.67 0 0 0 7.14 0 16.38 16.38 0 0 0 3.06 1.34 17.4 17.4 0 0 0 .07 12.6a16.57 16.57 0 0 0 5.06 2.56c.41-.56.77-1.15 1.08-1.78a10.76 10.76 0 0 1-1.7-.82l.41-.32A11.83 11.83 0 0 0 10 13.58a11.83 11.83 0 0 0 5.08-1.34l.41.32c-.54.31-1.1.58-1.7.82.31.63.67 1.22 1.08 1.78a16.5 16.5 0 0 0 5.06-2.57A17.35 17.35 0 0 0 16.93 1.33ZM6.68 10.33c-.98 0-1.78-.9-1.78-2.01s.79-2.02 1.78-2.02c1 0 1.8.91 1.78 2.02 0 1.1-.79 2.01-1.78 2.01Zm6.64 0c-.98 0-1.78-.9-1.78-2.01s.79-2.02 1.78-2.02c1 0 1.8.91 1.78 2.02 0 1.1-.78 2.01-1.78 2.01Z"/></svg>
+          Réponse via Discord
+        </div>
+      </div>
+
+      <form class="contact-form" id="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Votre nom</label>
+            <input type="text" id="f-name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label>Votre Discord (optionnel)</label>
+            <input type="text" id="f-discord" placeholder="pseudo#0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="f-email" placeholder="vous@exemple.com" required>
+        </div>
+        <div class="form-group">
+          <label>Type d'événement</label>
+          <select id="f-type">
+            <option value="">Sélectionner…</option>
+            <option>Club / Soirée privée</option>
+            <option>Festival</option>
+            <option>Anniversaire</option>
+            <option>Mariage</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date envisagée</label>
+          <input type="date" id="f-date">
+        </div>
+        <div class="form-group">
+          <label>Message / Détails</label>
+          <textarea id="f-message" rows="5" placeholder="Décrivez votre événement, lieu, horaires…"></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submit-btn">Envoyer la demande</button>
+        <div class="form-status" id="form-status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><strong>DJ HELLMET</strong> — Feel The Bass &copy; 2025</p>
+  </div>
+</footer>
+
+<!-- ─── SCRIPTS ─── -->
+<script>
+// ════════════════════════════════════════════
+//  TRACKS CONFIG — Edit this array to add/remove tracks
+//  videoId : YouTube video ID (from youtube.com/watch?v=XXXX)
+//  start   : seconds to start from (optional, 0 = from beginning)
+//  end     : seconds to stop at   (optional, undefined = play to end)
+// ════════════════════════════════════════════
+const TRACKS = [
+  {
+    title: "Hardtech Mix 2024",
+    genre: "Hardtech",
+    videoId: "dQw4w9WgXcQ", // ← Replace with your real YouTube ID
+    start: 0,
+    end: undefined
+  },
+  {
+    title: "Hardstyle Mashup",
+    genre: "Hardstyle",
+    videoId: "dQw4w9WgXcQ", // ← Replace with your real YouTube ID
+    start: 30,
+    end: 90
+  },
+  {
+    title: "Hardcore Session",
+    genre: "Hardcore",
+    videoId: "dQw4w9WgXcQ", // ← Replace with your real YouTube ID
+    start: 0,
+    end: undefined
+  }
+];
+
+// ════════════════════════════════════════════
+//  DISCORD WEBHOOK URL — Remplace cette URL par la tienne
+// ════════════════════════════════════════════
+const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1498985216172359820/UXWXfKGfqkmSFuKTp4ZdyLYAtgycNGzYt80Pzh2NloKK2zCihNkclbJ-znElONUgDQ1k";
+
+// ═══ YouTube IFrame API ═══
+let players = {};
+let currentTrack = null;
+let checkEndInterval = null;
+
+window.onYouTubeIframeAPIReady = function() {
+  TRACKS.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.id = `yt-${i}`;
+    document.getElementById('yt-players').appendChild(div);
+
+    players[i] = new YT.Player(`yt-${i}`, {
+      height: '1',
+      width: '1',
+      videoId: t.videoId,
+      playerVars: {
+        start: t.start || 0,
+        autoplay: 0,
+        controls: 0,
+        disablekb: 1,
+        modestbranding: 1,
+        rel: 0
+      },
+      events: {
+        onStateChange: (e) => onPlayerStateChange(e, i)
+      }
+    });
+  });
+};
+
+function onPlayerStateChange(event, idx) {
+  if (event.data === YT.PlayerState.PLAYING) {
+    startEndCheck(idx);
+  } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+    clearInterval(checkEndInterval);
+    setPlaying(null);
+  }
+}
+
+function startEndCheck(idx) {
+  clearInterval(checkEndInterval);
+  const track = TRACKS[idx];
+  if (!track.end) return;
+  checkEndInterval = setInterval(() => {
+    const p = players[idx];
+    if (p && p.getCurrentTime && p.getCurrentTime() >= track.end) {
+      p.stopVideo();
+      clearInterval(checkEndInterval);
+      setPlaying(null);
+    }
+  }, 500);
+}
+
+function playTrack(idx) {
+  // Stop any currently playing
+  if (currentTrack !== null && currentTrack !== idx) {
+    try { players[currentTrack].stopVideo(); } catch(e){}
+  }
+
+  const track = TRACKS[idx];
+  const p = players[idx];
+  if (!p) return;
+
+  if (currentTrack === idx) {
+    // toggle pause
+    const state = p.getPlayerState();
+    if (state === 1) { p.pauseVideo(); setPlaying(null); }
+    else { p.playVideo(); setPlaying(idx); }
+    return;
+  }
+
+  currentTrack = idx;
+  p.seekTo(track.start || 0, true);
+  p.playVideo();
+  setPlaying(idx);
+}
+
+function setPlaying(idx) {
+  // Update now-playing bar
+  const bar = document.getElementById('now-playing-bar');
+  const disc = document.getElementById('disc-svg');
+  const title = document.getElementById('now-playing-title');
+  const eqBars = document.querySelectorAll('.eq-bar');
+  const items = document.querySelectorAll('.track-item');
+
+  items.forEach(it => it.classList.remove('active'));
+
+  if (idx === null) {
+    bar.classList.add('hidden');
+    disc.classList.remove('spinning');
+    eqBars.forEach(b => b.classList.remove('active'));
+    currentTrack = null;
+    return;
+  }
+
+  bar.classList.remove('hidden');
+  disc.classList.add('spinning');
+  title.textContent = TRACKS[idx].title;
+  eqBars.forEach(b => b.classList.add('active'));
+  items[idx].classList.add('active');
+  currentTrack = idx;
+}
+
+// ═══ Build Track List ═══
+function buildTrackList() {
+  const grid = document.getElementById('tracks-grid');
+  TRACKS.forEach((t, i) => {
+    const item = document.createElement('div');
+    item.className = 'track-item';
+    item.innerHTML = `
+      <span class="track-num">${String(i + 1).padStart(2, '0')}</span>
+      <div class="track-info">
+        <h3>${t.title}</h3>
+        <p>${t.genre}${t.start ? ` · À partir de ${fmtTime(t.start)}` : ''}${t.end ? ` → ${fmtTime(t.end)}` : ''}</p>
+      </div>
+      <div class="track-play-btn">
+        <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M0 0l12 7L0 14z"/></svg>
+      </div>
+    `;
+    item.addEventListener('click', () => playTrack(i));
+    grid.appendChild(item);
+  });
+}
+
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+// Load YouTube API
+const ytScript = document.createElement('script');
+ytScript.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(ytScript);
+
+buildTrackList();
+
+// ═══ Discord Webhook Form ═══
+document.getElementById('contact-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const status = document.getElementById('form-status');
+  btn.disabled = true;
+  btn.textContent = 'Envoi en cours…';
+  status.className = 'form-status';
+  status.style.display = 'none';
+
+  const name    = document.getElementById('f-name').value;
+  const discord = document.getElementById('f-discord').value;
+  const email   = document.getElementById('f-email').value;
+  const type    = document.getElementById('f-type').value;
+  const date    = document.getElementById('f-date').value;
+  const message = document.getElementById('f-message').value;
+
+  const embed = {
+    title: "🎧 Nouvelle demande de booking — DJ HELLMET",
+    color: 0xCC0000,
+    fields: [
+      { name: "👤 Nom", value: name || "—", inline: true },
+      { name: "💬 Discord", value: discord || "—", inline: true },
+      { name: "📧 Email", value: email || "—", inline: true },
+      { name: "🎉 Type d'événement", value: type || "—", inline: true },
+      { name: "📅 Date envisagée", value: date || "—", inline: true },
+      { name: "📝 Message", value: message || "—", inline: false }
+    ],
+    footer: { text: "djhellmet.com · Feel The Bass" },
+    timestamp: new Date().toISOString()
+  };
+
+  try {
+    const res = await fetch(DISCORD_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ embeds: [embed] })
+    });
+
+    if (res.ok || res.status === 204) {
+      status.textContent = "✅ Demande envoyée ! Je te répondrai bientôt via Discord.";
+      status.className = 'form-status success';
+      document.getElementById('contact-form').reset();
+    } else {
+      throw new Error(`HTTP ${res.status}`);
+    }
+  } catch(err) {
+    status.textContent = "❌ Erreur d'envoi. Vérifie l'URL du webhook ou contacte-moi directement par email.";
+    status.className = 'form-status error';
+    console.error(err);
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Envoyer la demande';
+});
+</script>
+</body>
+</html>
